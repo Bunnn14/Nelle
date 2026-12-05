@@ -20,6 +20,10 @@ const endTimeInput = document.querySelector("#end-time");
 const dateError = document.querySelector("#date-error");
 const submitButton = document.querySelector("#submit-button");
 const dateForm = document.querySelector("#date-form");
+const imageViewer = document.querySelector("#image-viewer");
+const imageViewerPhoto = document.querySelector("#image-viewer-photo");
+const imageViewerClose = document.querySelector(".image-viewer-close");
+const clickablePhotos = [...carouselImages, document.querySelector(".thank-you-photo")];
 
 const stepLabels = ["A little invitation", "Pick a day", "Thank you"];
 const now = new Date();
@@ -37,6 +41,7 @@ function showPhoto(index, direction) {
   carouselImages.forEach((image, imageIndex) => {
     image.classList.remove("enter-from-left", "enter-from-right");
     image.classList.toggle("is-active", imageIndex === activePhotoIndex);
+    image.tabIndex = imageIndex === activePhotoIndex ? 0 : -1;
   });
   carouselImages[activePhotoIndex].classList.add(direction > 0 ? "enter-from-right" : "enter-from-left");
   carouselIndicators.forEach((indicator, imageIndex) => {
@@ -46,6 +51,31 @@ function showPhoto(index, direction) {
   });
   carouselStatus.textContent = `Photo ${activePhotoIndex + 1} of ${carouselImages.length}`;
 }
+
+function openFullSizePhoto(image) {
+  imageViewerPhoto.src = image.currentSrc || image.src;
+  imageViewerPhoto.alt = image.alt;
+  imageViewer.showModal();
+  imageViewerClose.focus();
+}
+
+clickablePhotos.forEach((image) => {
+  image.addEventListener("click", () => openFullSizePhoto(image));
+  image.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openFullSizePhoto(image);
+    }
+  });
+});
+
+imageViewerClose.addEventListener("click", () => imageViewer.close());
+imageViewer.addEventListener("click", (event) => {
+  if (event.target === imageViewer) imageViewer.close();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && imageViewer.open) imageViewer.close();
+});
 
 function showScreen(number) {
   currentScreen = number;

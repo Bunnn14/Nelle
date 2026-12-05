@@ -45,18 +45,27 @@
                   class="carousel-image is-active"
                   src="img/1f5096ab-8a23-439f-a601-3e0b298783cb.jpg"
                   alt="The sun setting over the beach"
+                  role="button"
+                  tabindex="0"
+                  aria-label="View full-size photo: The sun setting over the beach"
                 >
                 <img
                   class="carousel-image"
                   src="img/9166f4c7-53ce-4738-ba09-4e8df9698e7a.jpg"
                   alt="A kite flying above the beach at sunset"
                   loading="lazy"
+                  role="button"
+                  tabindex="-1"
+                  aria-label="View full-size photo: A kite flying above the beach at sunset"
                 >
                 <img
                   class="carousel-image"
                   src="img/4c0ec210-441d-45d4-b487-82776e762572.jpg"
                   alt="A lively afternoon at the beach"
                   loading="lazy"
+                  role="button"
+                  tabindex="-1"
+                  aria-label="View full-size photo: A lively afternoon at the beach"
                 >
                 <span class="photo-heart" aria-hidden="true">♡</span>
                 <span class="photo-caption">a place picked just for us</span>
@@ -81,8 +90,8 @@
                   <div>
                     <p class="detail-label">our little destination</p>
                     <!-- Edit the place name and description here. -->
-                    <h2 class="place-name">The Rose Garden</h2>
-                    <p class="place-description">A quiet, flower-filled spot for a stroll and a treat together.</p>
+                    <h2 class="place-name">Seaview</h2>
+                    <p class="place-description">A seaside destination located in San Enrique, Negros Occidental.</p>
                   </div>
                 </div>
 
@@ -148,6 +157,9 @@
                   class="thank-you-photo"
                   src="img/thanks/5ab647a4-4aa4-4621-b266-22a21c4a4be1.jpg"
                   alt="A smiling cow holding a pink flower beneath a rainbow"
+                  role="button"
+                  tabindex="0"
+                  aria-label="View full-size photo: A smiling cow holding a pink flower beneath a rainbow"
                 >
                 <span class="thank-you-photo-heart" aria-hidden="true">♡</span>
               </div>
@@ -167,5 +179,9 @@
         <span class="footer-heart" aria-hidden="true">♡</span>
       </footer>
     </main>
+    <dialog class="image-viewer" id="image-viewer" aria-label="Full-size photo">
+      <button class="image-viewer-close" type="button" aria-label="Close full-size photo">×</button>
+      <img class="image-viewer-photo" id="image-viewer-photo" alt="">
+    </dialog>
   </body>
 </html>
